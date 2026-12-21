@@ -306,6 +306,8 @@ header.site-header{
   transition:transform .25s;
 }
 .service-card:hover .visual img{transform:translateY(-3px)}
+.service-card .visual.two-books{gap:16px}
+.service-card .visual.two-books img{max-height:176px}
 .service-card .visual.app-shot img{
   max-height:240px;
   box-shadow:0 12px 32px rgba(10,38,71,.22);
@@ -501,12 +503,12 @@ footer.site-footer{
 </head>
 <body>
 
-<!-- ===== 上部告知バー（第3回 2級講習会・岐阜 開催しました）===== -->
-<a class="team-notice-bar" href="seminar-2026-4th-kanto.html">
+<!-- ===== 上部告知バー（タンブリング基礎指導講習会 受付中）===== -->
+<a class="team-notice-bar" href="https://licence.cheer-tumbling.jp/#pricing" target="_blank" rel="noopener">
   <span class="new-badge">NEW</span>
-  <span class="label">第4回 2級講習会・関東</span>
+  <span class="label">タンブリング基礎指導講習会</span>
   <span class="dot">·</span>
-  <span class="text">開催延期 — あらためて日程を調整しています</span>
+  <span class="text">オンラインで受付中・5,500円／修了証を発行</span>
   <span class="arrow">→</span>
 </a>
 
@@ -544,7 +546,7 @@ footer.site-footer{
       指導者の育成・教材開発を通じて、現場の安心と成長を支える団体です。
     </p>
     <div class="hero-meta">
-      <span>EST. 2027</span>
+      <span>EST. 2023</span>
       <span>CERTIFIED INSTRUCTOR PROGRAM</span>
     </div>
   </div>
@@ -584,14 +586,26 @@ footer.site-footer{
     </p>
 
     <div class="services-grid">
-      <!-- 指導ライセンス -->
+      <!-- 指導ライセンス（公式教本つき） -->
       <a class="service-card" href="https://licence.cheer-tumbling.jp/" target="_blank" rel="noopener">
         <span class="badge live">受付中</span>
-        <div class="visual">
-          <img src="assets/services/pamphlet-cover.png" alt="チアタンブリング指導ライセンス 公式パンフレット 表紙">
+        <div class="visual two-books">
+          <img src="assets/services/textbook-2kyu-cover.png" alt="チアタンブリング指導ライセンス 2級 公式教本 表紙">
+          <img src="assets/services/textbook-1kyu-cover.png" alt="チアタンブリング指導ライセンス 1級 公式教本 表紙">
         </div>
         <h3>チアタンブリング指導ライセンス</h3>
-        <p>安全管理・段階的指導・基礎構造の理解を体系化した、指導者のための認定資格制度。2級（基礎）・1級（上級）の二段階構成で、現場で活きる判断力を養います。</p>
+        <p>安全管理・段階的指導・基礎構造の理解を体系化した、指導者のための認定資格制度。2級（基礎）・1級（上級）の二段階構成で、現場で活きる判断力を養います。受講者には、スポーツバイオメカニクスに基づく根拠と理論を体系化した<strong>公式指導教本</strong>（2級・1級）を教材としてお渡しします。</p>
+        <span class="link-text">詳しく見る</span>
+      </a>
+
+      <!-- タンブリング基礎指導講習会 -->
+      <a class="service-card" href="https://licence.cheer-tumbling.jp/#pricing" target="_blank" rel="noopener">
+        <span class="badge live">受付中</span>
+        <div class="visual">
+          <img src="assets/services/kiso-certificate.png" alt="タンブリング基礎指導講習会 修了証（見本）">
+        </div>
+        <h3>タンブリング基礎指導講習会</h3>
+        <p>オンラインで受講できる、安全基準の入口となる講習。動画11本と確認テストで、練習が「安全な状態かどうか」を判断する力を身につけます。資格ではなく修了証を発行。アシスタントコーチ・選手ご本人・保護者の方も対象です。</p>
         <span class="link-text">詳しく見る</span>
       </a>
 
@@ -605,17 +619,6 @@ footer.site-footer{
         <p>技ごとの習得順序・観察ポイント・つまずき要因・矯正ドリルを、指導者と選手の両方が活用できる形にまとめたWebアプリ。スマホで現場ですぐ確認できます。</p>
         <span class="link-text">アプリを開く</span>
       </a>
-
-      <!-- 教本・教材 -->
-      <a class="service-card" href="https://licence.cheer-tumbling.jp/" target="_blank" rel="noopener">
-        <span class="badge live">完成</span>
-        <div class="visual">
-          <img src="assets/services/textbook-2kyu-cover.png" alt="チアタンブリング指導ライセンス 2級 公式教本 表紙">
-        </div>
-        <h3>公式指導教本</h3>
-        <p>スポーツバイオメカニクスに基づく根拠と理論を体系化した、指導者のための公式教本シリーズ。2級教本（第1巻）が完成し、ライセンス受講生に教材としてお届けしています。1級教本も制作中。</p>
-        <span class="link-text">詳しく見る</span>
-      </a>
     </div>
   </div>
 </section>
@@ -624,23 +627,24 @@ footer.site-footer{
 <section class="team-training" id="team">
   <div class="container">
     <p class="eyebrow center">For Teams</p>
-    <h2 class="section-title">チーム単位の出張講習</h2>
+    <h2 class="section-title">チーム単位でのご受講</h2>
     <p class="section-lead">
       指導者数名でのご受講をご検討のチームへ。<br>
+      協会の対面講習にまとめてご参加いただくほか、<br>
       協会代表理事 中村祐介が貴チームの練習会場まで出向き、<br>
-      講義と認定試験を一日で完結する出張型のプログラムをご用意しています。
+      講義と認定試験を一日で完結する出張型のプログラムもご用意しています。
     </p>
 
     <div class="team-pillars">
       <div class="team-pillar">
-        <div class="pillar-num">PLAN A</div>
-        <h3>エリア合同講習</h3>
-        <p>複数チーム合同で開催する主軸プラン。1チームあたりの負担を抑えつつ、地域単位で資格制度を広げます。催行人数 10〜15名。</p>
+        <div class="pillar-num">PLAN 1</div>
+        <h3>対面講習に参加</h3>
+        <p>チームのコーチが、協会が開催する対面講習の回から都合のよい日を選んで参加します。少人数のチーム向け。29,700円／名（税込）。</p>
       </div>
       <div class="team-pillar">
-        <div class="pillar-num">PLAN B</div>
-        <h3>単独チーム講習</h3>
-        <p>1チーム単独での開催をご希望のチーム向け。最低3名から催行可能なオプションプラン。日程・会場は応相談。</p>
+        <div class="pillar-num">PLAN 2</div>
+        <h3>出張講習</h3>
+        <p>協会のコーチがチームの会場に伺い、まとめて実施します。出張は3名から承ります。29,700円／名（税込）＋実演・補助法クリニック。日程はご相談のうえ決めます。</p>
       </div>
       <div class="team-pillar">
         <div class="pillar-num">★ POINT</div>
@@ -651,7 +655,7 @@ footer.site-footer{
 
     <div class="team-cta-block">
       <p class="lead">
-        ※ 2026年度は試験運用期間です。料金体系・日程の詳細は、ご相談時に個別にご案内いたします。<br>
+        ※ 受講料は1名 29,700円（税込）。出張講習ではあわせて実演・補助法クリニック（〜12名 55,000円／13〜20名 75,000円・定額、交通費は実費を別途）を実施します。お支払いは銀行振込です。<br>
         ご検討中のチーム様は、お気軽にご相談ください。
       </p>
       <div class="actions">
@@ -737,9 +741,9 @@ footer.site-footer{
         </div>
       </a>
       <a class="news-item" href="https://licence.cheer-tumbling.jp/" target="_blank" rel="noopener">
-        <div class="date"><small>2027 / SEP</small>申込受付中</div>
+        <div class="date"><small>通年</small>申込受付中</div>
         <div class="title">
-          <strong>2027年度 チアタンブリング指導ライセンス</strong> 受講受験生 受付中（締切：4月15日）
+          <strong>2027年度 チアタンブリング指導ライセンス</strong> 2級・1級の受講受付は通年です。対面講習の回をお選びいただけます。
         </div>
       </a>
       <a class="news-item" href="https://roadmap.cheer-tumbling.jp/" target="_blank" rel="noopener">
@@ -749,9 +753,9 @@ footer.site-footer{
         </div>
       </a>
       <div class="news-item" style="cursor:default">
-        <div class="date"><small>2026</small>進行中</div>
+        <div class="date"><small>2026 / DEC</small>完成</div>
         <div class="title">
-          <strong>指導教本シリーズ</strong> 制作プロジェクト 進行中
+          <strong>公式指導教本</strong> 2級・1級が完成しました。指導ライセンスの受講者に教材としてお渡しします。
         </div>
       </div>
     </div>
@@ -788,7 +792,7 @@ footer.site-footer{
       <a href="#team">チーム単位の出張講習</a>
       <a href="https://roadmap.cheer-tumbling.jp/" target="_blank" rel="noopener">ロードマップアプリ</a>
       <a href="reports.html">活動報告</a>
-      <a href="#services">指導教本（準備中）</a>
+      <a href="https://licence.cheer-tumbling.jp/#pricing" target="_blank" rel="noopener">タンブリング基礎指導講習会</a>
       <a href="cheernic.html">Cheernic（訪問指導）</a>
     </div>
     <div class="footer-col">
