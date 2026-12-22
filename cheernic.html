@@ -92,6 +92,10 @@ header.site-header{
 .nav-links a{text-decoration:none;color:#fff;opacity:.85}
 .nav-links a:hover{opacity:1;color:var(--gold-light)}
 @media (max-width:760px){.nav-links{display:none}}
+/* メニューの文字が途中で折れないように（2026-12-22） */
+.nav-links a{white-space:nowrap}
+@media (max-width:1180px){.nav-links{gap:18px;font-size:13px}}
+@media (min-width:761px) and (max-width:1000px){.brand-text{display:none}.nav-links{gap:14px}}
 
 /* ===== ヒーロー ===== */
 .hero{
@@ -500,5 +504,6 @@ footer.site-footer{background:var(--navy-deep);color:rgba(255,255,255,.7);paddin
   <div class="copyright">© Cheer Tumbling Association. All Rights Reserved.</div>
 </footer>
 
+<script src="assets/text-wrap-guard.js"></script>
 </body>
 </html>

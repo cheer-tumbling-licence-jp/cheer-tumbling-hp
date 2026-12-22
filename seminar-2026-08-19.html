@@ -61,6 +61,8 @@ a{color:inherit}
   background:linear-gradient(90deg,#061a36 0%,#1a3a5f 50%,#061a36 100%);color:#fff;text-decoration:none;padding:10px 24px;
   font-size:13.5px;letter-spacing:.04em;border-bottom:1px solid var(--gold);transition:background .2s}
 .team-notice-bar:hover{background:linear-gradient(90deg,#04111f 0%,#0a2647 50%,#04111f 100%)}
+/* お知らせ帯の札・見出しは途中で折らない（2026-12-22） */
+.team-notice-bar .new-badge,.team-notice-bar .label,.team-notice-bar .arrow{white-space:nowrap;flex-shrink:0}
 .team-notice-bar .new-badge{background:var(--gold);color:var(--navy-deep);font-family:var(--font-en);
   font-size:10px;font-weight:700;letter-spacing:.18em;padding:3px 9px;border-radius:2px}
 .team-notice-bar .label{font-weight:700;color:var(--gold-light)}
@@ -83,6 +85,10 @@ header.site-header{position:sticky;top:42px;z-index:100;background:rgba(10,38,71
 .nav-links a:hover{opacity:1;color:var(--gold-light)}
 .nav-links a.current{opacity:1;color:var(--gold-light)}
 @media (max-width:760px){.nav-links{display:none}}
+/* メニューの文字が途中で折れないように（2026-12-22） */
+.nav-links a{white-space:nowrap}
+@media (max-width:1180px){.nav-links{gap:18px;font-size:13px}}
+@media (min-width:761px) and (max-width:1000px){.brand-text{display:none}.nav-links{gap:14px}}
 
 /* ページヘッダー */
 .page-head{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;padding:64px 24px 56px;text-align:center}
@@ -155,7 +161,7 @@ footer.site-footer{background:var(--navy-deep);color:rgba(255,255,255,.7);paddin
   <span class="new-badge">NEW</span>
   <span class="label">第3回 2級講習会・岐阜</span>
   <span class="dot">·</span>
-  <span class="text">岐阜県関市にて開催しました — 活動報告を見る</span>
+  <span class="text"><span style="white-space:nowrap">岐阜県関市にて</span><span style="white-space:nowrap">開催しました</span> — <span style="white-space:nowrap">活動報告を見る</span></span>
   <span class="arrow">→</span>
 </a>
 
@@ -271,5 +277,6 @@ footer.site-footer{background:var(--navy-deep);color:rgba(255,255,255,.7);paddin
   <div class="copyright">© Cheer Tumbling Association. All Rights Reserved.</div>
 </footer>
 
+<script src="assets/text-wrap-guard.js"></script>
 </body>
 </html>

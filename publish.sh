@@ -21,6 +21,18 @@ if [ -z "$(git status --porcelain)" ]; then
 fi
 git status --short
 
+# ▼ 公開前の文字落ち検査（2026-12-22〜・中村さん「文字落ちはエラー」）
+#   1〜2文字だけの行・横はみ出し・画面のエラーが1件でもあれば公開しない。
+#   どうしても今すぐ公開が要るときだけ SKIP_MOJIOCHI=1 ./publish.sh "メモ"（理由を必ず記録に書く）
+if [ "${SKIP_MOJIOCHI:-0}" != "1" ]; then
+  echo "▶ 文字落ちを検査しています（320〜1440px・1pxおき）..."
+  if ! node ../tools/文字落ち検査.mjs index.html cheernic.html reports.html seminar-2026-07-26.html seminar-2026-08-19.html seminar-2026-4th-kanto.html; then
+    echo ""
+    echo "✗ 文字落ち・はみ出しが残っています。直してから公開してください（何も送っていません）。"
+    exit 1
+  fi
+fi
+
 echo ""
 echo "▶ コミット作成: $MSG"
 git add -A
