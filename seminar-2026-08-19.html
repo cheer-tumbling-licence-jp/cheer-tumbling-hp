@@ -67,12 +67,15 @@ a{color:inherit}
   font-size:10px;font-weight:700;letter-spacing:.18em;padding:3px 9px;border-radius:2px}
 .team-notice-bar .label{font-weight:700;color:var(--gold-light)}
 .team-notice-bar .arrow{color:var(--gold-light)}
-@media (max-width:600px){.team-notice-bar .text{display:none}}
+/* スマホ：お知らせ帯の本文も小さい文字で折り返して見せる。矢印だけが1行に落ちないよう矢印は出さない（2026-12-22・トップ・LP と同じ） */
+@media (max-width:600px){.team-notice-bar{font-size:11.5px;padding:8px 12px;gap:8px;flex-wrap:wrap}.team-notice-bar .new-badge{font-size:9px;padding:2px 7px;letter-spacing:.14em}.team-notice-bar .dot{display:none}.team-notice-bar .arrow{display:none}}
 
 /* ヘッダー */
 header.site-header{position:sticky;top:42px;z-index:100;background:rgba(10,38,71,.96);backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(201,162,71,.3)}
 @media (max-width:600px){header.site-header{top:38px}}
+/* スマホ・小さい画面：お知らせ帯は一緒に流れ、ロゴの段だけ上に残す（帯の高さが変わっても重ならない）（2026-12-22・LP と同じ） */
+@media (max-width:760px){.team-notice-bar{position:relative;top:auto}header.site-header{top:0}}
 .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;color:#fff}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
 .brand img{width:54px;height:54px;object-fit:contain}
@@ -277,6 +280,22 @@ footer.site-footer{background:var(--navy-deep);color:rgba(255,255,255,.7);paddin
   <div class="copyright">© Cheer Tumbling Association. All Rights Reserved.</div>
 </footer>
 
+<script>
+/* お知らせ帯が上に残る幅では、ヘッダーを帯のすぐ下に止める（帯が2行になっても重ならない）（2026-12-22） */
+(function(){
+  var bar=document.querySelector('.team-notice-bar'), head=document.querySelector('header.site-header');
+  if(!bar||!head) return;
+  function fit(){
+    var stick = getComputedStyle(bar).position==='sticky';
+    head.style.top = stick ? bar.offsetHeight+'px' : '';
+    /* メニューで移動したとき、見出しが上に残る段（帯＋ヘッダー）に隠れないよう、その高さぶん下に止める */
+    document.documentElement.style.scrollPaddingTop = ((stick ? bar.offsetHeight : 0) + head.offsetHeight) + 'px';
+  }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('scroll',fit,{passive:true});
+  var mq=matchMedia('(max-width:760px)'); if(mq.addEventListener) mq.addEventListener('change',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+})();
+</script>
 <script src="assets/text-wrap-guard.js"></script>
 </body>
 </html>

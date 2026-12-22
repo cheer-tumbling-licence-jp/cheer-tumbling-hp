@@ -139,6 +139,8 @@ h2.section-title{
   .team-notice-bar .label{font-size:12.5px}
   .team-notice-bar .new-badge{font-size:9px;padding:2px 7px;letter-spacing:.14em}
   .team-notice-bar .dot{display:none}
+  /* 帯が折り返す幅では、矢印だけが1行に落ちないよう出さない（LP と同じ）（2026-12-22） */
+  .team-notice-bar .arrow{display:none}
 }
 
 header.site-header{
@@ -149,6 +151,8 @@ header.site-header{
 @media (max-width:600px){
   header.site-header{top:38px}
 }
+/* スマホ・小さい画面：お知らせ帯は一緒に流れ、ロゴの段だけ上に残す（帯の高さが変わっても重ならない）（2026-12-22・LP と同じ） */
+@media (max-width:760px){.team-notice-bar{position:relative;top:auto}header.site-header{top:0}}
 .nav{
   max-width:1200px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;
@@ -293,8 +297,11 @@ header.site-header{
   position:absolute;top:18px;right:18px;
   font-family:var(--font-en);font-size:10px;letter-spacing:.18em;
   background:var(--cream);color:var(--gold);padding:4px 10px;border-radius:2px;
+  z-index:2; /* 写真の下に隠れていたので前に出す（2026-12-22） */
 }
 .service-card .badge.live{background:var(--gold);color:var(--navy-deep);font-weight:700}
+/* 札の数字（2級）を、文字と同じ高さの数字にする（2026-12-22） */
+.service-card .badge{font-variant-numeric:lining-nums}
 .service-card .icon-wrap{
   width:56px;height:56px;margin-bottom:24px;
   border:1px solid var(--gold);border-radius:50%;
@@ -602,13 +609,13 @@ footer.site-footer{
     <div class="services-grid">
       <!-- 指導ライセンス（公式教本つき） -->
       <a class="service-card" href="https://licence.cheer-tumbling.jp/" target="_blank" rel="noopener">
-        <span class="badge live">受付中</span>
+        <span class="badge live">2級 受付中</span>
         <div class="visual two-books">
           <img src="assets/services/textbook-2kyu-cover.png" alt="チアタンブリング指導ライセンス 2級 公式教本 表紙">
           <img src="assets/services/textbook-1kyu-cover.png" alt="チアタンブリング指導ライセンス 1級 公式教本 表紙">
         </div>
         <h3>チアタンブリング指導ライセンス</h3>
-        <p>安全管理・段階的指導・基礎構造の理解を体系化した、指導者のための認定資格制度。2級（基礎）・1級（上級）の二段階構成で、現場で活きる判断力を養います。受講者には、スポーツバイオメカニクスに基づく根拠と理論を体系化した<strong>公式指導教本</strong>（2級・1級）を教材としてお渡しします。</p>
+        <p>安全管理・段階的指導・基礎構造の理解を体系化した、指導者のための認定資格制度。2級（基礎）・1級（上級）の二段階構成で、現場で活きる判断力を養います。<span style="white-space:nowrap">1級は</span><span style="white-space:nowrap">準備中です。</span>受講者には、スポーツバイオメカニクスに基づく根拠と理論を体系化した<strong>公式指導教本</strong>（2級・1級）を教材としてお渡しします。</p>
         <span class="link-text">詳しく見る</span>
       </a>
 
@@ -619,7 +626,7 @@ footer.site-footer{
           <img src="assets/services/kiso-certificate.png" alt="タンブリング基礎指導講習会 修了証（見本）">
         </div>
         <h3>タンブリング基礎指導講習会</h3>
-        <p>オンラインで受講できる、安全基準の入口となる講習。動画11本と確認テストで、練習中の危険なサインに気づき、指導者に伝える力を身につけます。資格ではなく修了証を発行。アシスタントコーチ・選手ご本人・保護者の方も対象です。</p>
+        <p>オンラインで受講できる、安全基準の入口となる講習。動画11本と確認テストで、練習中の危険なサインに気づき、指導者に伝える力を<span style="white-space:nowrap">身につけます。</span>資格ではなく修了証を発行。アシスタントコーチ・選手ご本人・保護者の方も対象です。</p>
         <span class="link-text">詳しく見る</span>
       </a>
 
@@ -819,6 +826,22 @@ footer.site-footer{
   <div class="copyright">© Cheer Tumbling Association. All Rights Reserved.</div>
 </footer>
 
+<script>
+/* お知らせ帯が上に残る幅では、ヘッダーを帯のすぐ下に止める（帯が2行になっても重ならない）（2026-12-22） */
+(function(){
+  var bar=document.querySelector('.team-notice-bar'), head=document.querySelector('header.site-header');
+  if(!bar||!head) return;
+  function fit(){
+    var stick = getComputedStyle(bar).position==='sticky';
+    head.style.top = stick ? bar.offsetHeight+'px' : '';
+    /* メニューで移動したとき、見出しが上に残る段（帯＋ヘッダー）に隠れないよう、その高さぶん下に止める */
+    document.documentElement.style.scrollPaddingTop = ((stick ? bar.offsetHeight : 0) + head.offsetHeight) + 'px';
+  }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('scroll',fit,{passive:true});
+  var mq=matchMedia('(max-width:760px)'); if(mq.addEventListener) mq.addEventListener('change',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+})();
+</script>
 <script src="assets/text-wrap-guard.js"></script>
 </body>
 </html>
